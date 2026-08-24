@@ -1,0 +1,31 @@
+{% extends 'bas.html' %}
+{% block title %}Billing | AB HomeNeeds{% endblock %}
+{% block home %}
+<div class="section-head"><div><h2>Billing Counter</h2><p>Add products to the current bill.</p></div></div>
+<div class="bill-layout">
+<div class="card panel">
+  <h2 class="form-title">Add Item</h2><p class="form-subtitle">Enter the product name and quantity.</p>
+  <form method="post" action="get">
+    {% csrf_token %}
+    <div class="form-grid">
+      <div class="field full"><label>Product Name</label><input type="text" name="name" id="inpt" placeholder="Enter product name"></div>
+      <div class="field"><label>Quantity</label><input type="text" name="quan" value="1"></div>
+    </div>
+    {% if price %}<div class="notice success" style="margin-top:16px">Last item total: ₹{{ price }}</div>{% endif %}
+    <div class="actions">
+      <button class="btn btn-primary" name="add"><i class="fa-solid fa-cart-plus"></i> Add to Bill</button>
+      <button class="btn btn-danger" name="remove"><i class="fa-solid fa-rotate-left"></i> Clear Bill</button>
+    </div>
+  </form>
+</div>
+<div class="bill-total">
+  <small>Current bill total</small><strong>₹{{ Total|default:"0" }}</strong>
+  <form method="post" action="get">{% csrf_token %}<button class="btn btn-success" name="bill"><i class="fa-solid fa-file-invoice"></i> Continue to Checkout</button></form>
+</div>
+</div>
+<div class="card table-card" style="margin-top:22px"><div class="table-wrap"><table class="data-table">
+<thead><tr><th>#</th><th>Product</th><th>Quantity</th><th>Price</th><th>Total</th></tr></thead><tbody>
+{% for k in queryset %}<tr><td>{{ forloop.counter }}</td><td><strong>{{ k.Name }}</strong></td><td>{{ k.quan }}</td><td>₹{{ k.price }}</td><td class="price">₹{{ k.cash }}</td></tr>
+{% empty %}<tr><td colspan="5" class="empty"><i class="fa-solid fa-cart-shopping"></i><br>No items in the bill yet.</td></tr>{% endfor %}
+</tbody></table></div></div>
+{% endblock %}

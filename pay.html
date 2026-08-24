@@ -1,0 +1,6 @@
+{% load static %}
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>UPI Payment | AB HomeNeeds"><link rel="stylesheet" href="{% static 'css/app.css' %}"></head>
+<body>
+<div class="page"><a class="btn btn-secondary" href="/back"><i class="fa-solid fa-arrow-left"></i> Back</a>
+<div class="card panel qr-card"><div class="login-icon"><i class="fa-solid fa-qrcode"></i></div><h1>Scan to Pay</h1><div class="qr-amount">₹{{ amount }}</div><img src="data:image/png;base64,{{ qr_code }}" alt="UPI payment QR code"><p class="form-subtitle" style="margin-top:18px">Use Google Pay, PhonePe, Paytm or another UPI app.</p></div></div>
+</body></html>

@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+{% block title %}Customers | AB HomeNeeds{% endblock %}
+{% block home %}
+<div class="section-head"><div><h2>Customer Sales</h2><p>Sales history recorded from completed bills.</p></div></div>
+<div class="stat-row"><div class="stat"><small>Total Sales</small><strong>₹{{ sales }}</strong></div><div class="stat"><small>Records</small><strong>{{ queryset|length }}</strong></div><div class="stat"><small>Status</small><strong>Active</strong></div></div>
+<div class="card table-card"><div class="table-wrap"><table class="data-table"><thead><tr><th>#</th><th>Date</th><th>Contact</th><th>Address</th><th>Amount</th></tr></thead><tbody>
+{% for k in queryset %}<tr><td>{{ forloop.counter }}</td><td>{{ k.date }}</td><td>{{ k.phone }}</td><td>{{ k.addr }}</td><td class="price">₹{{ k.amount }}</td></tr>
+{% empty %}<tr><td colspan="5" class="empty">No customer sales recorded.</td></tr>{% endfor %}
+</tbody></table></div></div>
+{% endblock %}

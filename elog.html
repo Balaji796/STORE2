@@ -1,0 +1,20 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Employee Login</title><link rel="stylesheet" href="{% static 'css/app.css' %}"><link rel="stylesheet" href="{% static 'fontawesomefree/css/all.min.css' %}">
+</head>
+<body class="login-page employee-page">
+<a class="back-link" href="/"><i class="fa-solid fa-arrow-left"></i> Back</a>
+<div class="login-card">
+  <div class="login-icon"><i class="fa-solid fa-users"></i></div>
+  <h1>Employee Login</h1><p class="sub">Enter your password to continue</p>
+  <form method="post" action="ab">
+    {% csrf_token %}
+    <div class="field"><label for="inpt">Password</label><input type="password" name="pas" id="inpt" required></div>
+    <div class="actions"><button class="btn btn-primary btn-block" type="submit"><i class="fa-solid fa-right-to-bracket"></i> Sign in</button></div>
+    {% if ack %}<div class="notice error" style="margin-top:16px">{{ ack }}{% if ak %}<br>{{ ak }}{% endif %}</div>{% endif %}
+  </form>
+</div>
+<script>window.onload=function(){document.getElementById("inpt").focus();};</script>
+</body></html>

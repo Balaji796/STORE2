@@ -1,0 +1,10 @@
+{% extends 'bas.html' %}
+{% block title %}Inventory | AB HomeNeeds{% endblock %}
+{% block home %}
+<div class="section-head"><div><h2>Inventory</h2><p>Products available for billing.</p></div></div>
+<div class="card table-card"><div class="table-wrap"><table class="data-table"><thead><tr><th>#</th><th>Product</th><th>Unit</th><th>Type</th><th>Quantity</th><th>Price</th></tr></thead><tbody>
+{% for k in queryset %}
+<tr class="{% if k.Quantity < 10 %}low-stock{% endif %}"><td>{{ forloop.counter }}</td><td><strong>{{ k.Name }}</strong></td><td>{{ k.Piece_Kg }}</td><td>{{ k.Type }}</td><td>{% if k.Quantity >= 10 %}<span class="badge badge-good">{{ k.Quantity }}</span>{% else %}<span class="badge badge-low">{{ k.Quantity }} low</span>{% endif %}</td><td class="price">₹{{ k.Price }}</td></tr>
+{% empty %}<tr><td colspan="6" class="empty">No products found.</td></tr>{% endfor %}
+</tbody></table></div></div>
+{% endblock %}

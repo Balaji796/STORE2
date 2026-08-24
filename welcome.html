@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block title %}Products | AB HomeNeeds{% endblock %}
+{% block home %}{% load static %}
+<div class="hero"><h1>AB HomeNeeds Products</h1><p>Quality materials for every home project. Select a category to explore the inventory.</p></div>
+<form method="post" action="show">
+{% csrf_token %}
+<div class="category-grid">
+<div class="category-card"><img src="{% static '/images/steel.jpg' %}" alt="Steel"><div class="category-body"><h3>Steel</h3><p>Durable steel products.</p><button class="btn btn-primary btn-block" name="steel">Show Products</button></div></div>
+<div class="category-card"><img src="{% static '/images/alum.jpg' %}" alt="Aluminium"><div class="category-body"><h3>Aluminium</h3><p>Lightweight aluminium products.</p><button class="btn btn-primary btn-block" name="alum">Show Products</button></div></div>
+<div class="category-card"><img src="{% static '/images/iron.jpg' %}" alt="Iron and Wood"><div class="category-body"><h3>Iron &amp; Wood</h3><p>Reliable iron and wood products.</p><button class="btn btn-primary btn-block" name="iron">Show Products</button></div></div>
+<div class="category-card"><img src="{% static '/images/bc.jpg' %}" alt="Brass and Copper"><div class="category-body"><h3>Brass &amp; Copper</h3><p>Premium brass and copper products.</p><button class="btn btn-primary btn-block" name="brass">Show Products</button></div></div>
+<div class="category-card"><img src="{% static '/images/nonstick.jpg' %}" alt="Nonstick"><div class="category-body"><h3>Nonstick</h3><p>Nonstick household products.</p><button class="btn btn-primary btn-block" name="non">Show Products</button></div></div>
+<div class="category-card"><img src="{% static '/images/plastic.jpg' %}" alt="Plastic"><div class="category-body"><h3>Plastic</h3><p>Everyday plastic products.</p><button class="btn btn-primary btn-block" name="plastic">Show Products</button></div></div>
+</div></form>
+{% endblock %}

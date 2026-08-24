@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block title %}Add Product | AB HomeNeeds{% endblock %}
+{% block home %}
+<div class="hero"><h1>Add a New Product</h1><p>Create an inventory item with its unit, category, quantity and selling price.</p></div>
+<div class="card panel form-card">
+  <h2 class="form-title">Product Details</h2><p class="form-subtitle">Fill in the details below to add the product to inventory.</p>
+  <form method="post" action="add">
+    {% csrf_token %}
+    <div class="form-grid">
+      <div class="field full"><label>Product Name</label><input type="text" name="name" id="inpt" placeholder="e.g. Steel Storage Rack" required></div>
+      <div class="field"><label>Unit</label><select name="kg" required><option disabled selected>Choose unit</option><option>Piece</option><option>Kg</option></select></div>
+      <div class="field"><label>Type</label><select name="type" required><option disabled selected>Choose type</option><option>Steel</option><option>Aluminium</option><option>Iron</option><option>Wood</option><option>Nonstick</option><option>Brass</option><option>Copper</option><option>Plastic</option></select></div>
+      <div class="field"><label>Quantity</label><input type="text" name="quan" placeholder="Enter quantity" required></div>
+      <div class="field"><label>Price</label><input type="text" name="price" placeholder="Enter price" required></div>
+    </div>
+    <div class="actions"><button class="btn btn-primary" type="submit"><i class="fa-solid fa-plus"></i> Add Product</button><a class="btn btn-secondary" href="/registred">View Inventory</a></div>
+  </form>
+</div>
+{% endblock %}

@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block title %}Remove Product | AB HomeNeeds{% endblock %}
+{% block home %}
+<div class="hero"><h1>Remove Product</h1><p>Remove an existing product from your inventory by name.</p></div>
+<div class="card panel form-card">
+  <h2 class="form-title">Delete Inventory Item</h2><p class="form-subtitle">This action removes the matching product record.</p>
+  <form method="post" action="perfom">
+    {% csrf_token %}
+    <div class="field"><label>Product Name</label><input type="text" name="name" id="inpt" placeholder="Enter product name" required></div>
+    <div class="actions"><button class="btn btn-danger btn-block" type="submit"><i class="fa-solid fa-trash"></i> Remove Product</button></div>
+  </form>
+</div>
+{% endblock %}

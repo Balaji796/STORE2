@@ -1,0 +1,24 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AB HomeNeeds | Welcome</title>
+<link rel="stylesheet" href="{% static 'css/app.css' %}">
+<link rel="stylesheet" href="{% static 'fontawesomefree/css/all.min.css' %}">
+</head>
+<body class="landing-page">
+<div class="landing-card">
+  <div class="logo"><i class="fa-solid fa-house-chimney"></i> AB HomeNeeds</div>
+  <p>Simple, reliable inventory and billing management for your home-needs store.</p>
+  <form method="post" action="mlog">
+    {% csrf_token %}
+    <div class="role-grid">
+      <button class="btn btn-primary" name="employee" type="submit"><i class="fa-solid fa-users"></i> Employee</button>
+      <button class="btn btn-dark" name="manager" type="submit"><i class="fa-solid fa-user-tie"></i> Manager</button>
+    </div>
+  </form>
+  <div class="footer-note" style="color:#cbd5e1">Quality • Honesty • Service</div>
+</div>
+</body>
+</html>

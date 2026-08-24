@@ -1,0 +1,7 @@
+{% extends 'bas.html' %}
+{% block title %}Search | AB HomeNeeds{% endblock %}
+{% block home %}
+<div class="card panel form-card"><h2 class="form-title">Search Billing Records</h2><p class="form-subtitle">Find a bill by product name.</p>
+<form method="post" action="es">{% csrf_token %}<div class="field"><label>Product Name</label><input type="text" name="name" id="inpt" required></div><div class="actions"><button class="btn btn-primary btn-block"><i class="fa-solid fa-magnifying-glass"></i> Search</button></div></form>
+</div>
+{% endblock %}

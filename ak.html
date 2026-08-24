@@ -1,0 +1,10 @@
+{% extends 'bas.html' %}
+{% block title %}Status | AB HomeNeeds{% endblock %}
+{% block home %}
+<div class="card panel center-card">
+  <div class="login-icon"><i class="fa-solid fa-circle-info"></i></div>
+  <h1>Information</h1>
+  <div class="notice {% if ack %}error{% endif %}" style="margin-top:18px">{{ ack }}</div>
+  <div class="actions"><a class="btn btn-primary btn-block" href="/welcom">Back to Products</a></div>
+</div>
+{% endblock %}

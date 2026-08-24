@@ -1,0 +1,33 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}AB HomeNeeds{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'css/app.css' %}">
+  <link rel="stylesheet" href="{% static 'fontawesomefree/css/all.min.css' %}">
+</head>
+<body>
+<div class="app-shell">
+  <nav class="app-nav">
+    <div class="nav-inner">
+      <a class="brand" href="/home1"><span class="brand-mark"><i class="fa-solid fa-house"></i></span>AB HomeNeeds</a>
+      <button class="nav-toggle" type="button" onclick="document.querySelector('.nav-links').classList.toggle('open')"><i class="fa-solid fa-bars"></i></button>
+      <div class="nav-links">
+        <a href="/home1"><i class="fa-solid fa-house"></i> Home</a>
+        <a href="/welcome"><i class="fa-solid fa-layer-group"></i> Products</a>
+        <a href="/register"><i class="fa-solid fa-plus"></i> Add Product</a>
+        <a href="/registred"><i class="fa-solid fa-boxes-stacked"></i> Inventory</a>
+        <a href="/search"><i class="fa-solid fa-magnifying-glass"></i> Search</a>
+        <a href="/drop"><i class="fa-solid fa-trash"></i> Remove</a>
+        <a href="/customer"><i class="fa-solid fa-users"></i> Customers</a>
+        <a href="/update"><i class="fa-solid fa-pen-to-square"></i> Update</a>
+      </div>
+      <div class="nav-tag"><i class="fa-solid fa-circle-check"></i><span>Make Things Possible</span></div>
+    </div>
+  </nav>
+  <main class="page">{% block home %}{% endblock %}</main>
+</div>
+</body>
+</html>

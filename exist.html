@@ -1,0 +1,25 @@
+{% extends 'bas.html' %}
+{% block title %}Checkout | AB HomeNeeds{% endblock %}
+{% block home %}
+<div class="section-head"><div><h2>Checkout</h2><p>Review the bill and complete the customer details.</p></div></div>
+<div class="bill-layout">
+<div class="card table-card"><div class="table-wrap"><table class="data-table">
+<thead><tr><th>#</th><th>Product</th><th>Quantity</th><th>Price</th><th>Total</th></tr></thead><tbody>
+{% for k in queryset %}<tr><td>{{ forloop.counter }}</td><td><strong>{{ k.Name }}</strong></td><td>{{ k.quan }}</td><td>₹{{ k.price }}</td><td class="price">₹{{ k.cash }}</td></tr>
+{% empty %}<tr><td colspan="5" class="empty">No bill items available.</td></tr>{% endfor %}
+</tbody></table></div></div>
+<div>
+<div class="bill-total"><small>Total payable</small><strong>₹{{ Total|default:"0" }}</strong>
+<form method="post" action="store">{% csrf_token %}
+<div class="field"><label style="color:#dbeafe">Remove product from bill</label><input type="text" name="pro" id="inpt" placeholder="Product name"></div>
+<button class="btn btn-danger btn-block" name="remove"><i class="fa-solid fa-trash"></i> Remove Item</button>
+<button class="btn btn-secondary btn-block" name="cancle"><i class="fa-solid fa-xmark"></i> Cancel Bill</button>
+<div class="field" style="margin-top:14px"><label style="color:#dbeafe">Date</label><input type="text" name="dat" value="{{ date }}"></div>
+<div class="field"><label style="color:#dbeafe">Customer Phone</label><input type="text" name="phone" placeholder="Phone number"></div>
+<div class="field"><label style="color:#dbeafe">Address</label><input type="text" name="addr" placeholder="Customer address"></div>
+<div class="field"><label style="color:#dbeafe">Amount</label><input type="text" name="total" value="{{ price }}"></div>
+<button class="btn btn-success btn-block" name="new"><i class="fa-solid fa-check"></i> Save Sale</button>
+<button class="btn btn-primary btn-block" id="pdfButton" name="download"><i class="fa-solid fa-file-pdf"></i> Download Bill</button>
+<button class="btn btn-warning btn-block" name="qr"><i class="fa-solid fa-qrcode"></i> Pay by UPI QR</button>
+</form></div></div></div>
+{% endblock %}

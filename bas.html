@@ -1,0 +1,30 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}AB HomeNeeds{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'css/app.css' %}">
+  <link rel="stylesheet" href="{% static 'fontawesomefree/css/all.min.css' %}">
+</head>
+<body>
+<div class="app-shell">
+  <nav class="app-nav">
+    <div class="nav-inner">
+      <a class="brand" href="/home1"><span class="brand-mark"><i class="fa-solid fa-house"></i></span>AB HomeNeeds</a>
+      <button class="nav-toggle" type="button" onclick="document.querySelector('.nav-links').classList.toggle('open')"><i class="fa-solid fa-bars"></i></button>
+      <div class="nav-links">
+        <a href="/home1"><i class="fa-solid fa-house"></i> Home</a>
+        <a href="/welcom"><i class="fa-solid fa-layer-group"></i> Products</a>
+        <a href="/bill"><i class="fa-solid fa-receipt"></i> Bill</a>
+        <a href="/reg"><i class="fa-solid fa-boxes-stacked"></i> Inventory</a>
+        <a href="/see"><i class="fa-solid fa-magnifying-glass"></i> Search</a>
+      </div>
+      <div class="nav-tag"><i class="fa-solid fa-shield-halved"></i><span>AB HomeNeeds</span></div>
+    </div>
+  </nav>
+  <main class="page">{% block home %}{% endblock %}</main>
+</div>
+</body>
+</html>

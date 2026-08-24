@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block title %}Update Product | AB HomeNeeds{% endblock %}
+{% block home %}
+<div class="hero"><h1>Update Inventory</h1><p>Change quantity or price, or add stock to an existing product.</p></div>
+<div class="card panel form-card">
+  <h2 class="form-title">Product Update</h2><p class="form-subtitle">Enter the product name and the value you want to update.</p>
+  <form method="post" action="new">
+    {% csrf_token %}
+    <div class="field"><label>Product Name</label><input type="text" name="name" placeholder="Enter product name"></div>
+    <div class="field" style="margin-top:16px"><label>Quantity</label><input type="text" name="quan" placeholder="Enter quantity"></div>
+    <div class="actions">
+      <button class="btn btn-success" name="ad"><i class="fa-solid fa-plus"></i> Add</button>
+      <button class="btn btn-primary" name="qua"><i class="fa-solid fa-arrows-rotate"></i> Update Quantity</button>
+    </div>
+    <div class="field" style="margin-top:16px"><label>Price</label><input type="text" name="price" placeholder="Enter price"></div>
+    <div class="actions"><button class="btn btn-warning" name="pri"><i class="fa-solid fa-tag"></i> Update Price</button></div>
+  </form>
+</div>
+{% endblock %}

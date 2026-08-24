@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+{% block title %}Status | AB HomeNeeds{% endblock %}
+{% block home %}
+<div class="card panel center-card">
+  <div class="login-icon"><i class="fa-solid fa-circle-check"></i></div>
+  <h1>Action Completed</h1>
+  <div class="notice success" style="margin-top:18px">{{ ack }}</div>
+  <div class="actions"><a class="btn btn-primary btn-block" href="/home1">Return Home</a></div>
+</div>
+{% endblock %}
